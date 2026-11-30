@@ -1,0 +1,7 @@
+feature_set,feature_count,val_accuracy,val_accuracy_percent
+color,88,0.04,4.0
+lbp,170,0.02,2.0
+glcm,40,0.04,4.0
+hog,1764,0.05,5.0
+pooled_hog,144,0.06,6.0
+all_handcrafted,2206,0.03,3.0

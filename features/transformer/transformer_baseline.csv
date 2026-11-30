@@ -1,0 +1,2 @@
+method,val_acc,val_accuracy_percent,val_macro_f1,n_features,ms_per_image,train_extraction_s,val_extraction_s
+Swin-Tiny,0.8980978260869565,89.80978260869566,0.8965387758286865,768,230.46734896861776,671.9764523084741,176.14339189603925

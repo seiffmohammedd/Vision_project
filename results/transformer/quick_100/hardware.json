@@ -1,0 +1,14 @@
+{
+    "device": "cpu",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "torch_version": "2.15.0+cpu",
+    "torchvision_version": "0.29.2+cpu",
+    "model": "Swin-Tiny",
+    "weights": "IMAGENET1K_V1",
+    "image_size": 224,
+    "feature_count": 768,
+    "frozen": true,
+    "batch_size": 1,
+    "timing": "Preprocessing and feature extraction; excludes image loading and model loading."
+}
