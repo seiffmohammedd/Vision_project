@@ -1,0 +1,25 @@
+{
+  "rule": "highest VAL accuracy; ties -> Euclidean, then smaller K",
+  "chosen": {
+    "Backbone (Swin-Tiny)": {
+      "metric": "cosine",
+      "k": 9,
+      "val_acc": 0.9171195652173914
+    },
+    "BoVW": {
+      "metric": "cosine",
+      "k": 9,
+      "val_acc": 0.11005434782608696
+    }
+  },
+  "limit": null,
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 4,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "timing_scope": "Prediction only (distances + vote) for all query images, divided by their number; features already standardised and in memory; chunks of 512 queries."
+  },
+  "test_evaluated": false
+}
