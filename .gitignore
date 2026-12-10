@@ -1,3 +1,8 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# local dataset and smoke-test outputs
+data/
+features/*_smoke/
+results/*_smoke/
+.ipynb_checkpoints/

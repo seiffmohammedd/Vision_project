@@ -1,0 +1,13 @@
+# Milestone 1 (tested with Python 3.12 on Windows and Python 3.13 on Linux)
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+opencv-python>=4.8        # I/O, resizing, colour conversion, SIFT (BoVW)
+scipy>=1.11
+scikit-learn>=1.3         # MiniBatchKMeans for the BoVW vocabulary only (no sklearn neighbours)
+mrmr-selection==0.2.8     # mRMR (Table 1.4); the README documents what this version computes
+torch>=2.1                # frozen Swin-Tiny (CPU build is enough: see README "Setup")
+torchvision>=0.16
+pytest>=7.4
+# demo notebook
+jupyter

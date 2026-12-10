@@ -1,0 +1,17 @@
+feature_set,metric,k,pred_ms_per_image
+Backbone (Swin-Tiny),euclidean,3,0.025736105978316336
+Backbone (Swin-Tiny),euclidean,5,0.025227467391299222
+Backbone (Swin-Tiny),euclidean,9,0.0258093355977861
+Backbone (Swin-Tiny),euclidean,15,0.02706213722833779
+Backbone (Swin-Tiny),cosine,3,0.02711453940214572
+Backbone (Swin-Tiny),cosine,5,0.026923889945730587
+Backbone (Swin-Tiny),cosine,9,0.025638070652217702
+Backbone (Swin-Tiny),cosine,15,0.02794425407607857
+BoVW,euclidean,3,0.014738354619442154
+BoVW,euclidean,5,0.014336812499926094
+BoVW,euclidean,9,0.014875972826127569
+BoVW,euclidean,15,0.015298648097683554
+BoVW,cosine,3,0.013573097826047802
+BoVW,cosine,5,0.013753434782623353
+BoVW,cosine,9,0.013635555706615754
+BoVW,cosine,15,0.01453422554344224

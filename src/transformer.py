@@ -35,9 +35,13 @@ transform = transforms.Compose([
 
 
 # 2. Load the pretrained network
-def load_transformer():
+def load_transformer(pretrained=True):
+    """Frozen Swin-Tiny without its classification head.
 
-    weights = Swin_T_Weights.IMAGENET1K_V1
+    pretrained=False builds the same architecture with random weights; only the unit tests use it
+    (so they run without downloading the checkpoint). Every official run uses IMAGENET1K_V1."""
+
+    weights = Swin_T_Weights.IMAGENET1K_V1 if pretrained else None
 
     model = swin_t(weights=weights)
 
@@ -81,3 +85,16 @@ def transformer_names():
         for i in range(FEATURE_DIM)
     ]
 
+
+
+def model_summary(model):
+    """Parameter count and float32 size of the head-removed backbone (for the report and Table 1.5)."""
+    n_params = sum(p.numel() for p in model.parameters())
+    size_bytes = sum(p.numel() * p.element_size() for p in model.parameters())
+    size_bytes += sum(b.numel() * b.element_size() for b in model.buffers())
+    return {
+        "parameters_backbone_without_head": int(n_params),
+        "parameters_removed_head": 768 * 1000 + 1000,
+        "size_mb_backbone": size_bytes / 2 ** 20,
+        "trainable_parameters": int(sum(p.numel() for p in model.parameters() if p.requires_grad)),
+    }
