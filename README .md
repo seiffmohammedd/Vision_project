@@ -18,7 +18,7 @@ This README is a team handover and progress update for Milestone 1. It explains 
 | 1D | Report and preprocessing figures — Owner: ___ | Now, in parallel | Verify existing before/after figures, descriptor figures and original/new Table 1.1; draft methods and protocol |
 | 2 | Integrate ALL — Owner: ___ | After 1A–1C | Match exact split rows and labels, concatenate raw vectors, generate global feature dictionary and verify dimensions |
 | 3 | 1-NN and K-NN grid — Owner: ___ | As each feature set becomes ready; ALL after step 2 | Final VAL baseline and all eight K-NN settings for each of nine feature sets, selected setting and costs |
-| 4 | mRMR — Owner: ___ | After ALL and its K-NN grid | TRAIN-only selection at k=20/50/100; VAL comparisons, selected indices, time and method breakdown |
+| 4 | mRMR — Owner: ___ | **Code ready** (`src/build_all.py`, `src/run_mrmr.py`, see section 10); run after ALL and its K-NN grid | TRAIN-only selection at k=20/50/100; VAL comparisons, selected indices, time and method breakdown |
 | 5 | Freeze and TEST — Owner: ___ | After all validation decisions are recorded | Extract any missing TEST caches with fixed settings; perform prescribed final TEST evaluations once, no retuning |
 | 6 | Final deliverables — Everyone | After results are available | Tables 1.1–1.5, figures, cost, report, demonstration notebook, review, contribution list and `m1-final` tag |
 
@@ -55,7 +55,8 @@ Same split files, TRAIN-only standardisation and Euclidean 1-NN; different featu
 | Frozen Swin-Tiny | Implemented; pretrained weights loaded and single-image checks passed |
 | Swin-Tiny 100-image TRAIN/VAL smoke test | Completed; 78.00% VAL accuracy |
 | Swin-Tiny full TRAIN/VAL extraction | Completed; **89.81%** VAL accuracy (661/736 correct); exact macro-F1 and cost still to copy from CSV |
-| BoVW, ALL, mRMR and final K-NN experiments | Remaining / coordinate with responsible team members |
+| ALL builder and mRMR (Table 1.4) | Implemented and tested (`src/build_all.py`, `src/mrmr_select.py`, `src/run_mrmr.py`); verified on Swin-Tiny + BoVW TRAIN/VAL. Official run waits for the handcrafted cache and the Swin-Tiny TEST cache (section 10) |
+| Final K-NN experiments | Remaining / coordinate with responsible team members |
 | TEST evaluation | Not performed in the experiments documented here |
 | Final report, notebook and submission | Remaining |
 
@@ -93,7 +94,9 @@ data/
 Install Python 3.12; verify with `py -3.12 --version`. If using Download ZIP, open the inner folder containing `src/`, `splits/` and `tests/`. Run commands from the repository root in the VS Code terminal. The current development environment is Windows with Python 3.12. Other team members may use `python` in place of `py -3.12` if their interpreter is configured correctly.
 
 ```powershell
-py -3.12 -m pip install numpy pandas matplotlib opencv-python scipy scikit-image pytest
+py -3.12 -m pip install numpy pandas matplotlib opencv-python scipy scikit-image scikit-learn pytest
+# mRMR feature selection (section 10); tested with mrmr-selection 0.2.8
+py -3.12 -m pip install mrmr-selection
 # CPU-only PyTorch installation (for the current Swin-Tiny machine)
 py -3.12 -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 py -3.12 -c "import torch, torchvision; print(torch.__version__, torchvision.__version__, torch.cuda.is_available())"
@@ -143,6 +146,15 @@ Use the team's existing requirements file if available; update it jointly rather
 | `src/transformer.py` | Frozen ImageNet-pretrained Swin-Tiny; input preprocessing, feature extraction and feature names |
 | `src/test_transformer_example.py` | Single TRAIN-image smoke test; feature shape/type, finite values, frozen parameters and eval mode |
 | `src/run_transformer_baseline.py` | Extract TRAIN/VAL, save raw matrices, run 1-NN and record results, metadata, dictionary and graph |
+
+### Added code — ALL and mRMR (section 10)
+
+| File | Purpose |
+|---|---|
+| `src/build_all.py` | Concatenate the method caches into ALL with row/label checks and a merged feature dictionary |
+| `src/mrmr_select.py` | `mrmr_classif` wrapper, subset K-NN evaluation, k choice and per-descriptor counts |
+| `src/run_mrmr.py` | Table 1.4 and mRMR cost rows; figures and metadata in `results/mrmr/` |
+| `tests/test_mrmr.py`, `tests/test_build_all.py` | Unit tests for the above |
 
 The `extract_handcrafted.py` final extraction script was discussed but its creation/run is not confirmed. Ensure it uses the final preprocessing before generating any final cache. Do not assume that every historical experiment already used the current selected settings. The figures and latest combined test should also be checked before submission.
 
@@ -376,13 +388,91 @@ Use existing `src/knn.py` and `src/metrics.py`. Confirm their behaviour through 
 - Record VAL accuracy for each setting, selected K/distance, macro-F1, confusion matrices and prediction time. Explain which distance suits each representation. Agree on a deterministic tie-break between settings before selection.
 - Once ALL settings are fixed, evaluate the required 1-NN and selected K-NN configurations on TEST once. Do not tune after seeing TEST.
 
-## 10. mRMR feature selection — Table 1.4
+## 10. mRMR feature selection — Table 1.4 (implemented)
 
-- A library implementation is explicitly allowed. The original team README specifies `mrmr_selection` (install distribution `mrmr-selection`, import `mrmr`, use `mrmr_classif`; verify the installed API/version before running). Record the actual package/version, relevance measure, redundancy measure and whether the combination is a difference or ratio. Do not assume defaults without verifying.
-- Apply mRMR to ALL. Fit using TRAIN features and TRAIN labels only; selection penalises relevance by redundancy with already-selected features.
-- Test **k = 20, 50, 100** selected columns on VAL, using the K-NN setting chosen for ALL in Table 1.3 as specified in Table 1.4. Do not confuse lower-case `k` (number of features) with upper-case `K` (number of neighbours).
-- Use original values of the selected columns (not selector scores), followed by TRAIN-only feature standardisation. Keep selected column indices and use the dictionary to identify their method/name.
-- Record VAL accuracy for each k, selection time and selected-feature counts per method. Select on VAL, freeze the selection protocol, then report the prescribed TEST results without making further decisions from them.
+What the brief asks (Milestone 1, section 6 and Table 1.4): use a library mRMR, state the package, version, relevance and redundancy measures and whether they are combined as a difference or a ratio; fit the selector on TRAIN only; apply it to **ALL**; choose the number of features **k on VAL from {20, 50, 100}**; feed the **original values** of the selected features to the classifier; report VAL and TEST accuracy with the K-NN setting chosen for ALL in Table 1.3, selection time and selected features per method. Required figure: VAL accuracy versus k.
+
+### Library and what it actually computes
+
+Checked in the installed source of `mrmr-selection` **0.2.8** (`mrmr/pandas.py`, `mrmr/main.py`), not assumed from defaults:
+
+| Item | Value |
+|---|---|
+| Package / function | `mrmr-selection` 0.2.8 (pip), `import mrmr`, `mrmr.mrmr_classif` |
+| Relevance | ANOVA **F-statistic** between each feature and the breed label (`relevance='f'`) |
+| Redundancy | **absolute Pearson correlation** with each already-selected feature, floored at 0.001, **averaged** over the selected set (`redundancy='c'`, `denominator='mean'`) |
+| Combination | **Ratio** (F / mean \|corr\|, the "FCQ" variant), not a difference |
+| Search | Greedy: the first feature has the highest F; every next step adds the feature with the highest ratio. Features with F = 0 or undefined (constant on TRAIN) are never picked |
+| Fitted on | TRAIN features + TRAIN labels only. VAL/TEST are never passed to the selector |
+
+F and Pearson correlation do not change under per-feature scaling, so the selector receives raw TRAIN values. Because the search is greedy and deterministic, the k=20 selection is the first 20 features of k=50, which is the first 50 of k=100; the script checks this (`selections_are_nested` in the metadata) but still runs each k separately so the selection time per k is measured honestly.
+
+### Files
+
+| File | Purpose |
+|---|---|
+| `src/build_all.py` | Builds ALL = handcrafted → transformer → BoVW from the per-method caches. Checks every method's `rows_<split>.csv` and labels against `splits/<split>.csv` before concatenating, merges and re-indexes the feature dictionaries (adds `method_index` and `source`), refuses duplicate names, non-finite values or column/dictionary mismatches. Nothing is fitted, so it cannot leak |
+| `src/mrmr_select.py` | Thin wrapper around `mrmr_classif` (returns ALL column indices + selection time), K-NN evaluation of a column subset (TRAIN-only standardisation via `knn.Standardizer`, then `knn.knn_predict`), k choice rule, per-method/descriptor counts, package info |
+| `src/run_mrmr.py` | Runs Table 1.4 and the mRMR rows of Table 1.5; writes CSVs, metadata and figures |
+| `tests/test_mrmr.py` | Redundant copies are penalised, selection is deterministic and nested, only the rows given are used (TRAIN-only), constant features are never selected, duplicate names rejected, subset evaluation, k tie-break, descriptor grouping, ratio reported |
+| `tests/test_build_all.py` | Column order and dictionary re-indexing, rejection of misaligned rows |
+
+### Protocol
+
+1. `build_all.py` concatenates the raw caches (no scaling).
+2. K-NN setting = the one chosen for ALL in Table 1.3, passed with `--knn-k` and `--knn-metric`. If they are omitted, the script runs the Table 1.3 grid itself (K ∈ {3, 5, 9, 15} × {Euclidean, cosine}, VAL only, same tie-break as `knn.grid_search`) on the full ALL set and saves it as `all_knn_grid_val.csv`. Use the Table 1.3 value in the final run so the two tables agree.
+3. For k = 20, 50, 100: `mrmr_classif` on TRAIN → keep the original values of those columns → standardise with TRAIN mean/std of those columns → K-NN on VAL (accuracy and macro-F1).
+4. k is chosen on VAL: highest VAL accuracy, ties go to the smaller k. The decision is written to `mrmr_metadata.json` **before** TEST is opened.
+5. TEST is read only with `--evaluate-test`, once, after everything else is frozen. Each k is scored on TEST because Table 1.4 reports TEST for each k, but nothing is chosen from it.
+
+### How to run (repository root)
+
+```powershell
+py -3.12 -m pip install mrmr-selection scikit-learn
+py -3.12 -m pytest tests/test_mrmr.py tests/test_build_all.py -q
+
+# 1) build ALL once all three method caches exist for TRAIN, VAL and TEST
+py -3.12 src/build_all.py
+#    -> features/all/all_{train,val,test}.npy, labels_*.npy, rows_*.csv, feature_dictionary.json
+#    -> also features/feature_dictionary.json (the global dictionary the brief asks for)
+
+# 2) VAL only: choose k (replace 9/cosine with the Table 1.3 choice for ALL)
+py -3.12 src/run_mrmr.py --knn-k 9 --knn-metric cosine
+
+# 3) final TEST evaluation, once, after all VAL decisions are frozen
+py -3.12 src/run_mrmr.py --knn-k 9 --knn-metric cosine --evaluate-test
+```
+
+Other options: `--ks 20 50 100` (default), `--out results/mrmr` (default), `--all-dir features/all`, `--n-jobs -1` (parallel workers used by the library; record it with the timings), `--limit N` for a quick smoke test. A partial ALL can be built for checks with `--methods` and `--splits`, e.g. `py -3.12 src/build_all.py --methods transformer bovw --splits train val --out features/all_partial`; partial builds never overwrite `features/feature_dictionary.json`.
+
+The handcrafted cache is expected in the same layout as the other methods: `features/handcrafted/handcrafted_{train,val,test}.npy`, `labels_*.npy`, `rows_*.csv` and `feature_dictionary.json` with the names from `handcrafted.handcrafted_names(64)` (the descriptor of each column is recognised from those names: `R_/G_/.../V_` colour, `LBP_`, `GLCM_`, `hog_`, `pooledhog_`). The Swin-Tiny cache needs `transformer_test.npy`, `labels_test.npy` and `rows_test.csv` added.
+
+### Outputs (`results/mrmr/`)
+
+| File | Contents |
+|---|---|
+| `table_1_4_mrmr.csv` | Per k: chosen flag, K-NN setting, VAL accuracy and macro-F1, (TEST accuracy and macro-F1 after `--evaluate-test`), selection time, prediction ms/image, selected count per method (handcrafted/transformer/BoVW) and per descriptor (colour, LBP, GLCM, HOG, pooled HOG, Swin-Tiny, BoVW) |
+| `table_1_5_mrmr_cost.csv` | Per k: selection time, prediction time per image, memory of the selected TRAIN+VAL+TEST matrices (float32) |
+| `selected_features_k{20,50,100}.csv` | Rank, ALL column index, name, method, descriptor and TRAIN F relevance of every selected feature (use with the feature dictionary to interpret them) |
+| `selected_features_per_descriptor.csv` | Counts per descriptor for each k |
+| `all_knn_grid_val.csv` | Only if `--knn-k/--knn-metric` were not given: VAL grid for full ALL |
+| `mrmr_metadata.json` | Package/version/measures/ratio, K-NN setting and its source, chosen k and rule, selected indices for every k, nesting check, full-ALL VAL reference, hardware and timing scope, whether TEST was evaluated |
+| `fig_mrmr_val_acc_vs_k.png` | **Required figure**: VAL accuracy vs k, with full ALL (no selection) as a dashed reference |
+| `fig_mrmr_selected_per_descriptor.png` | Selected features per descriptor for each k |
+| `test_predictions_k<k>.csv`, `test_confusion_k<k>.csv` | Only after `--evaluate-test`, for the chosen k |
+
+### Status and results so far
+
+The official ALL could **not** be run yet: the final handcrafted cache (task 1A) is not in the repository, and the Swin-Tiny cache has no TEST split. The Oxford-IIIT Pet download was also blocked in the environment used for this work, so no features were re-extracted. To check the whole pipeline on real data, it was run on the caches that do exist, Swin-Tiny (768) + BoVW (100) = 868 columns, TRAIN/VAL only. This is **not** Table 1.4; outputs are in `results/mrmr_partial_transformer_bovw/` (CPU, `n_jobs=-1`):
+
+| k | VAL accuracy | VAL macro-F1 | Selection time | Selected: Swin-Tiny / BoVW |
+|---:|---:|---:|---:|---|
+| 20 | 83.97% | 0.8340 | 4.8 s | 20 / 0 |
+| 50 | 89.13% | 0.8879 | 8.7 s | 50 / 0 |
+| 100 | **90.49%** | 0.9030 | 16.6 s | 100 / 0 |
+| all 868 (no selection) | 92.53% | — | — | 768 / 100 |
+
+K-NN setting for this check came from the VAL grid on the 868 columns: K = 9, cosine. Observations to verify on the official ALL: no BoVW word was ever selected, because the Swin-Tiny features have much larger F-statistics; accuracy rises with k and 100 features still trail the full set by about 2 points, so the official run will most likely choose k = 100.
 
 ## 11. Official Milestone 1 deliverables
 
@@ -400,7 +490,7 @@ Required figures checklist:
 - [x] 1-NN VAL accuracy for preprocessing changes (all-handcrafted experiment).
 - [ ] Colour and LBP histograms and GLCM statistics for several breeds (existing figures; verify selected settings).
 - [ ] VAL accuracy versus K for every feature set.
-- [ ] VAL accuracy versus k for mRMR.
+- [ ] VAL accuracy versus k for mRMR (`results/mrmr/fig_mrmr_val_acc_vs_k.png`, generated by `src/run_mrmr.py`; official run pending).
 - [ ] Confusion matrices.
 - [ ] Example images with HOG, LBP and keypoint visualisations (verify HOG/LBP; BoVW keypoints remaining).
 - [ ] Accuracy versus cost, covering configurations of both milestones.
@@ -487,7 +577,8 @@ A demonstration notebook must reproduce one table in a few minutes. Every team m
 - [ ] Complete/collect BoVW implementation, tests, vocabulary trials and keypoint figures from the responsible member.
 - [ ] Verify all TRAIN/VAL row manifests and labels; build ALL in agreed order and merge dictionaries.
 - [ ] Recompute final individual/combined 1-NN results on full VAL and perform the full K-NN grid for all feature sets.
-- [ ] Run mRMR on TRAIN ALL, evaluate the required k values on VAL and freeze decisions.
+- [x] mRMR code, tests and ALL builder added (`src/build_all.py`, `src/run_mrmr.py`); checked on the existing Swin-Tiny + BoVW caches.
+- [ ] Run mRMR on the official TRAIN ALL (`python src/build_all.py` then `python src/run_mrmr.py --knn-k K --knn-metric M`), evaluate the required k values on VAL and freeze decisions.
 - [ ] Generate any remaining TEST feature caches with fixed extractors and selectors; perform final TEST evaluations only after all decisions are frozen.
 - [ ] Complete Table 1.1–1.5, confusion matrices, figures, cost measurements and interpretation.
 - [ ] Review the full repository, record dependencies, complete report and demo notebook, verify contributions, and tag `m1-final`.
