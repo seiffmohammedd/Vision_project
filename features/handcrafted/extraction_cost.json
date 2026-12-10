@@ -1,0 +1,89 @@
+{
+  "method": "Handcrafted (Method 1)",
+  "preprocessing": "RGB uint8 image resized to 64x64 (cv2.INTER_AREA), then our own 3x3 median filter applied to each RGB channel (edge padding). No equalisation, stretching or intensity normalisation.",
+  "resolution": [
+    64,
+    64
+  ],
+  "n_features": 2330,
+  "column_ranges_inclusive": {
+    "Colour": [
+      0,
+      55
+    ],
+    "LBP": [
+      56,
+      361
+    ],
+    "GLCM": [
+      362,
+      421
+    ],
+    "HOG": [
+      422,
+      2185
+    ],
+    "Pooled HOG": [
+      2186,
+      2329
+    ]
+  },
+  "cost_per_split": {
+    "train": {
+      "images": 2944,
+      "preprocessing_ms_per_image": 3.1788611752759883,
+      "color_ms_per_image": 3.567339741857846,
+      "lbp_ms_per_image": 4.88872041441739,
+      "glcm_ms_per_image": 2.1816118206317014,
+      "hog_ms_per_image": 1.22252686819704,
+      "pooled_hog_ms_per_image": 1.4277479959110164,
+      "total_ms_per_image": 16.466808016290983,
+      "wall_time_s_including_io": 85.17602710000028,
+      "matrix_shape": [
+        2944,
+        2330
+      ],
+      "memory_bytes_float32": 27438080
+    },
+    "val": {
+      "images": 736,
+      "preprocessing_ms_per_image": 3.05351086958037,
+      "color_ms_per_image": 3.5451565217781336,
+      "lbp_ms_per_image": 4.901640217395731,
+      "glcm_ms_per_image": 2.1593179347553852,
+      "hog_ms_per_image": 1.214074048937658,
+      "pooled_hog_ms_per_image": 1.4156360054248975,
+      "total_ms_per_image": 16.289335597872174,
+      "wall_time_s_including_io": 21.124872800000958,
+      "matrix_shape": [
+        736,
+        2330
+      ],
+      "memory_bytes_float32": 6859520
+    },
+    "test": {
+      "images": 3669,
+      "preprocessing_ms_per_image": 3.275831534463458,
+      "color_ms_per_image": 3.7759373126116285,
+      "lbp_ms_per_image": 5.273857100013062,
+      "glcm_ms_per_image": 2.3256330335365756,
+      "hog_ms_per_image": 1.306609239557807,
+      "pooled_hog_ms_per_image": 1.5212846552313593,
+      "total_ms_per_image": 17.47915287541389,
+      "wall_time_s_including_io": 112.95045980000032,
+      "matrix_shape": [
+        3669,
+        2330
+      ],
+      "memory_bytes_float32": 34195080
+    }
+  },
+  "timing_scope": "Per image: preprocessing (resize + median) and each descriptor, measured with time.perf_counter, single process, batch 1. Excludes JPEG decoding; wall_time_s_including_io includes it.",
+  "hardware": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "cpu_count": 12
+  }
+}

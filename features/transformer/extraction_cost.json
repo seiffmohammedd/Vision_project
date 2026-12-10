@@ -1,0 +1,36 @@
+{
+  "cost_per_split": {
+    "test": {
+      "images": 3669,
+      "ms_per_image": 120.81267636956053,
+      "wall_time_s_including_io": 458.0742382999997,
+      "matrix_shape": [
+        3669,
+        768
+      ],
+      "memory_bytes_float32": 11271168
+    }
+  },
+  "method": "Frozen transformer (Method 2)",
+  "network": "torchvision swin_t, head replaced by nn.Identity, all parameters frozen, eval mode",
+  "weights": "Swin_T_Weights.IMAGENET1K_V1 (swin_t-704ceda3.pth)",
+  "input": "RGB -> bicubic resize 224x224 -> [0,1] -> ImageNet mean/std normalisation",
+  "output": "768-d global-average-pooled features (after the final LayerNorm)",
+  "model": {
+    "parameters_backbone_without_head": 27519354,
+    "parameters_removed_head": 769000,
+    "size_mb_backbone": 105.19782257080078,
+    "trainable_parameters": 0
+  },
+  "model_load_s": 35.5423011999992,
+  "batch_size": 1,
+  "timing_scope": "Per image: tensor conversion, resize, normalisation and forward pass. Excludes JPEG decoding and model loading.",
+  "hardware": {
+    "device": "cpu",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "cpu_count": 12,
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.2+cpu"
+  }
+}

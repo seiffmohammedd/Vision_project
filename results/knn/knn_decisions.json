@@ -1,0 +1,68 @@
+{
+  "rule": "highest VAL accuracy; ties -> Euclidean, then smaller K",
+  "chosen": {
+    "Colour": {
+      "metric": "cosine",
+      "k": 5,
+      "val_acc": 0.13451086956521738
+    },
+    "LBP": {
+      "metric": "cosine",
+      "k": 9,
+      "val_acc": 0.10461956521739131
+    },
+    "GLCM": {
+      "metric": "cosine",
+      "k": 15,
+      "val_acc": 0.08559782608695653
+    },
+    "HOG": {
+      "metric": "cosine",
+      "k": 3,
+      "val_acc": 0.11956521739130435
+    },
+    "Pooled HOG": {
+      "metric": "cosine",
+      "k": 15,
+      "val_acc": 0.09375
+    },
+    "All handcrafted": {
+      "metric": "cosine",
+      "k": 5,
+      "val_acc": 0.13858695652173914
+    },
+    "Backbone (Swin-Tiny)": {
+      "metric": "cosine",
+      "k": 9,
+      "val_acc": 0.9171195652173914
+    },
+    "BoVW": {
+      "metric": "cosine",
+      "k": 9,
+      "val_acc": 0.11005434782608696
+    },
+    "ALL": {
+      "metric": "cosine",
+      "k": 15,
+      "val_acc": 0.8519021739130435
+    }
+  },
+  "limit": null,
+  "hardware": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "cpu_count": 12,
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "timing_scope": "Prediction only (distances + vote) for all query images, divided by their number; features already standardised and in memory; chunks of 512 queries."
+  },
+  "test_evaluated": true,
+  "test_hardware": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "cpu_count": 12,
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "timing_scope": "Prediction only (distances + vote) for all query images, divided by their number; features already standardised and in memory; chunks of 512 queries."
+  }
+}
