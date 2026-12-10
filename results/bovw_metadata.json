@@ -1,0 +1,64 @@
+{
+  "selected_vocab_size": 100,
+  "image_size": 224,
+  "max_desc_per_image": 200,
+  "seed": 42,
+  "kmeans_implementation": "sklearn.cluster.MiniBatchKMeans",
+  "kmeans_params": {
+    "n_clusters": 100,
+    "batch_size": 4096,
+    "n_init": 3,
+    "max_iter": 100,
+    "random_state": 42
+  },
+  "sift_extraction": {
+    "train": {
+      "num_images": 2944,
+      "total_time_s": 78.1089,
+      "ms_per_image": 26.5315,
+      "avg_keypoints_per_image": 311.55,
+      "zero_keypoint_images": 0
+    },
+    "val": {
+      "num_images": 736,
+      "total_time_s": 19.015,
+      "ms_per_image": 25.8355,
+      "avg_keypoints_per_image": 320.04,
+      "zero_keypoint_images": 0
+    },
+    "test": {
+      "num_images": 3669,
+      "total_time_s": 104.5528,
+      "ms_per_image": 28.4963,
+      "avg_keypoints_per_image": 323.87,
+      "zero_keypoint_images": 0
+    }
+  },
+  "test_encode_time_s": 2.375,
+  "matrix_shapes": {
+    "train": [
+      2944,
+      100
+    ],
+    "val": [
+      736,
+      100
+    ],
+    "test": [
+      3669,
+      100
+    ]
+  },
+  "memory_bytes": {
+    "train": 1177600,
+    "val": 294400,
+    "test": 1467600
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "opencv": "4.14.0",
+    "sklearn": "1.6.1",
+    "numpy": "2.4.6"
+  }
+}

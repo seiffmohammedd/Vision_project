@@ -1,0 +1,1402 @@
+[
+  {
+    "index": 0,
+    "name": "bovw_word_000",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 0 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 1,
+    "name": "bovw_word_001",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 1 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 2,
+    "name": "bovw_word_002",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 2 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 3,
+    "name": "bovw_word_003",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 3 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 4,
+    "name": "bovw_word_004",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 4 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 5,
+    "name": "bovw_word_005",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 5 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 6,
+    "name": "bovw_word_006",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 6 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 7,
+    "name": "bovw_word_007",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 7 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 8,
+    "name": "bovw_word_008",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 8 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 9,
+    "name": "bovw_word_009",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 9 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 10,
+    "name": "bovw_word_010",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 10 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 11,
+    "name": "bovw_word_011",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 11 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 12,
+    "name": "bovw_word_012",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 12 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 13,
+    "name": "bovw_word_013",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 13 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 14,
+    "name": "bovw_word_014",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 14 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 15,
+    "name": "bovw_word_015",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 15 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 16,
+    "name": "bovw_word_016",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 16 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 17,
+    "name": "bovw_word_017",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 17 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 18,
+    "name": "bovw_word_018",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 18 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 19,
+    "name": "bovw_word_019",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 19 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 20,
+    "name": "bovw_word_020",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 20 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 21,
+    "name": "bovw_word_021",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 21 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 22,
+    "name": "bovw_word_022",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 22 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 23,
+    "name": "bovw_word_023",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 23 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 24,
+    "name": "bovw_word_024",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 24 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 25,
+    "name": "bovw_word_025",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 25 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 26,
+    "name": "bovw_word_026",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 26 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 27,
+    "name": "bovw_word_027",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 27 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 28,
+    "name": "bovw_word_028",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 28 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 29,
+    "name": "bovw_word_029",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 29 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 30,
+    "name": "bovw_word_030",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 30 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 31,
+    "name": "bovw_word_031",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 31 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 32,
+    "name": "bovw_word_032",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 32 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 33,
+    "name": "bovw_word_033",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 33 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 34,
+    "name": "bovw_word_034",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 34 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 35,
+    "name": "bovw_word_035",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 35 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 36,
+    "name": "bovw_word_036",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 36 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 37,
+    "name": "bovw_word_037",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 37 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 38,
+    "name": "bovw_word_038",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 38 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 39,
+    "name": "bovw_word_039",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 39 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 40,
+    "name": "bovw_word_040",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 40 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 41,
+    "name": "bovw_word_041",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 41 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 42,
+    "name": "bovw_word_042",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 42 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 43,
+    "name": "bovw_word_043",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 43 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 44,
+    "name": "bovw_word_044",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 44 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 45,
+    "name": "bovw_word_045",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 45 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 46,
+    "name": "bovw_word_046",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 46 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 47,
+    "name": "bovw_word_047",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 47 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 48,
+    "name": "bovw_word_048",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 48 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 49,
+    "name": "bovw_word_049",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 49 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 50,
+    "name": "bovw_word_050",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 50 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 51,
+    "name": "bovw_word_051",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 51 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 52,
+    "name": "bovw_word_052",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 52 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 53,
+    "name": "bovw_word_053",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 53 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 54,
+    "name": "bovw_word_054",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 54 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 55,
+    "name": "bovw_word_055",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 55 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 56,
+    "name": "bovw_word_056",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 56 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 57,
+    "name": "bovw_word_057",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 57 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 58,
+    "name": "bovw_word_058",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 58 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 59,
+    "name": "bovw_word_059",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 59 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 60,
+    "name": "bovw_word_060",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 60 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 61,
+    "name": "bovw_word_061",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 61 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 62,
+    "name": "bovw_word_062",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 62 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 63,
+    "name": "bovw_word_063",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 63 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 64,
+    "name": "bovw_word_064",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 64 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 65,
+    "name": "bovw_word_065",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 65 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 66,
+    "name": "bovw_word_066",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 66 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 67,
+    "name": "bovw_word_067",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 67 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 68,
+    "name": "bovw_word_068",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 68 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 69,
+    "name": "bovw_word_069",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 69 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 70,
+    "name": "bovw_word_070",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 70 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 71,
+    "name": "bovw_word_071",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 71 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 72,
+    "name": "bovw_word_072",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 72 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 73,
+    "name": "bovw_word_073",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 73 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 74,
+    "name": "bovw_word_074",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 74 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 75,
+    "name": "bovw_word_075",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 75 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 76,
+    "name": "bovw_word_076",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 76 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 77,
+    "name": "bovw_word_077",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 77 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 78,
+    "name": "bovw_word_078",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 78 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 79,
+    "name": "bovw_word_079",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 79 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 80,
+    "name": "bovw_word_080",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 80 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 81,
+    "name": "bovw_word_081",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 81 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 82,
+    "name": "bovw_word_082",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 82 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 83,
+    "name": "bovw_word_083",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 83 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 84,
+    "name": "bovw_word_084",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 84 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 85,
+    "name": "bovw_word_085",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 85 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 86,
+    "name": "bovw_word_086",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 86 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 87,
+    "name": "bovw_word_087",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 87 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 88,
+    "name": "bovw_word_088",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 88 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 89,
+    "name": "bovw_word_089",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 89 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 90,
+    "name": "bovw_word_090",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 90 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 91,
+    "name": "bovw_word_091",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 91 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 92,
+    "name": "bovw_word_092",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 92 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 93,
+    "name": "bovw_word_093",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 93 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 94,
+    "name": "bovw_word_094",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 94 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 95,
+    "name": "bovw_word_095",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 95 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 96,
+    "name": "bovw_word_096",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 96 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 97,
+    "name": "bovw_word_097",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 97 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 98,
+    "name": "bovw_word_098",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 98 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  },
+  {
+    "index": 99,
+    "name": "bovw_word_099",
+    "method": "BoVW",
+    "descriptor": "SIFT-BoVW",
+    "calculation": "L1-normalised frequency of visual word 99 from K-Means (V=100, max 200 TRAIN SIFT descriptors/image, seed=42)",
+    "preprocessing": "RGB resized to 224x224 (INTER_AREA), converted to grayscale",
+    "resolution": [
+      224,
+      224
+    ],
+    "vocabulary_size": 100,
+    "seed": 42
+  }
+]

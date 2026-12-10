@@ -1,0 +1,24 @@
+{
+    "color": {
+        "bins": 8
+    },
+    "lbp": {
+        "radius": 1,
+        "neighbors": 16,
+        "grid": 4
+    },
+    "glcm": {
+        "levels": 16,
+        "distances": [
+            1,
+            2,
+            3
+        ],
+        "angles": [
+            0,
+            45,
+            90,
+            135
+        ]
+    }
+}

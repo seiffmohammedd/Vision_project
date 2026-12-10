@@ -1,0 +1,4 @@
+vocab_size,val_1nn_acc,val_1nn_acc_pct,val_1nn_macro_f1,vocab_fit_time_s,encode_train_val_time_s,val_1nn_pred_time_s
+100,0.078804,7.88,0.075461,6.3198,2.2688,0.0514
+200,0.055707,5.57,0.054757,8.1934,3.9533,0.0594
+500,0.0625,6.25,0.057431,26.9854,5.306,0.0691
