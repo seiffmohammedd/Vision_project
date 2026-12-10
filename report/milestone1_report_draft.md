@@ -1,14 +1,16 @@
 # CSE480 Machine Vision, Milestone 1 report (draft)
 
-This draft follows the section list in the project description. Text that only depends on the code and the settings is filled in. Every number marked **[from …]** must be copied from the named CSV after `python src/run_milestone1.py` (VAL stage) and `python src/run_milestone1.py --final-test` (TEST stage) have been run. Export the finished report to `report/Milestone1_Report.pdf`. The existing `report/Milestone1_Preprocessing_Section.docx` covers the preprocessing part of section 3.
+This draft follows the section list in the project description. All numbers come from the official run of 10 December 2026 (`python src/run_milestone1.py`, then `--final-test` once) and the CSV each one comes from is named. The team should review the wording, insert the figures listed in section 6, write section 8 and export the result to `report/Milestone1_Report.pdf`. The existing `report/Milestone1_Preprocessing_Section.docx` covers the preprocessing part of section 3.
 
 ## 1. Summary (one page)
 
-- Dataset: Oxford-IIIT Pet, 37 breeds, TRAIN 2,944 / VAL 736 / TEST 3,669 images.
-- Best feature set on VAL: **[from results/knn/table_1_2_feature_sets.csv]**. So far, frozen Swin-Tiny reaches 89.81 % 1-NN and 91.71 % K-NN (cosine, K = 9) on VAL, against 12.36 % 1-NN for all handcrafted features.
-- TEST accuracy of the chosen K-NN for each feature set: **[from results/knn/table_1_3_chosen_test.csv]**.
-- mRMR on ALL: chosen k = **[from results/mrmr/mrmr_metadata.json]**, VAL / TEST accuracy **[from results/mrmr/table_1_4_mrmr.csv]**.
-- Main finding (fill in once the official numbers exist). Expected: learned transformer features dominate handcrafted descriptors by about 75 points at a cost of about 25× more extraction time per image, and mRMR keeps almost only Swin-Tiny columns.
+- Dataset: Oxford-IIIT Pet, 37 breeds, TRAIN 2,944 / VAL 736 / TEST 3,669 images. Every choice was made on VAL, and TEST was evaluated once.
+- **Best feature set: frozen Swin-Tiny**, with K-NN (cosine, K = 9) at **91.71% VAL and 90.41% TEST** accuracy (macro-F1 0.902 on TEST). 1-NN gives 89.81% VAL and 87.41% TEST.
+- All handcrafted descriptors together reach 13.86% VAL and 8.72% TEST (K-NN, cosine, K = 5). The best single handcrafted descriptor is colour on VAL (13.45%) and HOG on TEST (7.85%). BoVW reaches 11.01% VAL and 8.20% TEST. Chance is 2.7%.
+- ALL (3,198 columns) is worse than Swin-Tiny alone (81.28% TEST), because thousands of weak handcrafted dimensions dilute the distance. **mRMR on ALL keeps only Swin-Tiny columns.** k = 50, chosen on VAL, gives 89.54% VAL and 86.37% TEST, beating full ALL with 1.6% of its columns.
+- Cosine distance beats Euclidean for every feature set.
+- Cost: Swin-Tiny takes 120.8 ms per image on CPU against 17.0 ms for all handcrafted features (about 7×), for about 10× the TEST accuracy. K-NN prediction takes under 0.3 ms per image.
+- **Main finding:** learned transformer features dominate. Handcrafted VAL scores are inflated by near-duplicate photos (adjacent image numbers) shared between TRAIN and VAL, and the effect disappears on the official TEST set.
 
 ## 2. Data and splits
 
@@ -73,20 +75,82 @@ Raw float32 matrices per method and for ALL (handcrafted → Swin-Tiny → BoVW,
 - Chosen on VAL only: preprocessing, descriptor parameters, V, K and distance per feature set, and k for mRMR. The choices are written to `results/knn/knn_decisions.json` and `results/mrmr/mrmr_metadata.json` before TEST is read.
 - TEST is extracted with fixed, label-independent extractors and scored once (`--final-test`).
 - Seed 42 for the splits, the k-means vocabulary and descriptor subsampling. Every other step is deterministic.
-- Hardware and timing scope: **[from the `hardware` fields of the JSON files above and results/table_1_5_cost.csv]**.
+- Hardware and timing scope: Windows 10, Intel CPU (Family 6 Model 158, 12 logical cores), Python 3.10.11, NumPy 2.2.6, PyTorch 2.14.1+cpu, no GPU, for the official run. Timings use batch 1, a single process and `time.perf_counter`, and exclude image decoding and model loading unless stated (BoVW includes image loading). Each `extraction_cost.json` / metadata JSON records its own hardware.
 
 ## 6. Results (one interpretation paragraph after each)
-- Table 1.1: `results/preprocessing_all/full/table_1_1_all.csv`, figures `results/fig_pre_*.png`, `results/preprocessing_all/full/fig_preprocessing_all.png`
-- Table 1.2: `results/knn/table_1_2_feature_sets.csv`, confusion matrices `results/knn/fig_confusion_{val,test}.png`
-- Table 1.3: `results/knn/table_1_3_knn_grid_val.csv`, `results/knn/table_1_3_chosen_test.csv`, figure `results/knn/fig_val_acc_vs_k.png`
-- Table 1.4: `results/mrmr/table_1_4_mrmr.csv`, figures `results/mrmr/fig_mrmr_val_acc_vs_k.png`, `results/mrmr/fig_mrmr_selected_per_descriptor.png`
-- Table 1.5: `results/table_1_5_cost.csv`, figure `results/fig_accuracy_vs_cost_m1.png`
-- Descriptor figures: `results/figures/fig_descriptors_by_breed.png`, `results/figures/fig_hog_lbp_keypoints.png`, `results/figures/bovw_keypoints.png`
+### Table 1.1: preprocessing (all handcrafted features, Euclidean 1-NN, VAL)
+Copy from README section 5 / `results/preprocessing_all/full/table_1_1_all.csv`. Figures: `results/fig_pre_filters.png`, `fig_pre_contrast.png`, `fig_pre_resize.png`, `results/preprocessing_all/full/fig_preprocessing_all.png`.
 
-Points to discuss: which distance suits which set (so far cosine helps Swin-Tiny and BoVW, which suggests the direction of the vector matters more than its length for activations and for L1 histograms), why ALL is not automatically better than Swin-Tiny (thousands of weak handcrafted dimensions dilute the Euclidean distance), and why mRMR selects only Swin-Tiny columns (much larger F-statistics).
+*Interpretation:* at 128 × 128, smoothing (mean 5 × 5, median 5 × 5) helps a little and contrast or normalisation changes do not. Reducing the resolution helps most (8.83% → 11.55% from 128 to 64), because the full HOG shrinks from 8,666 to 2,330 total columns and the remaining features are less noisy. A 3 × 3 median at 64 × 64 adds a further 0.8 points (12.36%). All differences are a few images out of 736, so the choice is made by VAL accuracy, not by appearance, as the brief requires.
+
+### Table 1.2: feature sets
+| Feature set | Features | 1-NN VAL | K-NN VAL | 1-NN TEST | K-NN TEST (F1) | K-NN setting |
+|---|---:|---:|---:|---:|---:|---|
+| Colour | 56 | 12.77% | 13.45% | 5.45% | 5.70% (0.057) | cosine, 5 |
+| LBP | 306 | 8.56% | 10.46% | 5.89% | 7.28% (0.066) | cosine, 9 |
+| GLCM | 60 | 7.07% | 8.56% | 4.72% | 5.40% (0.052) | cosine, 15 |
+| HOG | 1,764 | 7.88% | 11.96% | 6.19% | 7.85% (0.078) | cosine, 3 |
+| Pooled HOG | 144 | 8.02% | 9.38% | 4.72% | 6.43% (0.063) | cosine, 15 |
+| All handcrafted | 2,330 | 12.36% | 13.86% | 6.43% | 8.72% (0.086) | cosine, 5 |
+| Swin-Tiny | 768 | 89.81% | 91.71% | 87.41% | 90.41% (0.902) | cosine, 9 |
+| BoVW | 100 | 7.88% | 11.01% | 5.94% | 8.20% (0.078) | cosine, 9 |
+| ALL | 3,198 | 73.37% | 85.19% | 70.56% | 81.28% (0.807) | cosine, 15 |
+
+Source: `results/knn/table_1_2_feature_sets.csv` (VAL macro-F1 is there too). Confusion matrices: `results/knn/fig_confusion_{val,test}.png`.
+
+*Interpretation:* the frozen transformer is about ten times better than any handcrafted or BoVW representation, and its errors concentrate on visually similar breeds. Its most frequent TEST confusions are American pit bull terrier → Staffordshire bull terrier (28), Bengal → Egyptian Mau (26), Abyssinian → Bengal (20) and Ragdoll → Birman (19), out of 352 errors (`confusion_test_backbone_swin_tiny.csv`). The handcrafted sets lose 25–60% of their VAL accuracy on TEST, while Swin-Tiny loses about 1 point. `src/check_val_test_gap.py` explains this. 99.2% of VAL images have a same-breed TRAIN image within three image numbers (often the same pet or photo series), against 10.8% of TEST images. 30% of the correct handcrafted 1-NN VAL predictions are such adjacent-number matches, against 1% on TEST, and without them handcrafted 1-NN VAL accuracy would be 8.7%, close to TEST. ALL is worse than Swin-Tiny alone because the 2,330 handcrafted columns, standardised to the same variance, dominate the distance.
+
+### Table 1.3: K-NN grid (VAL accuracy %)
+| Feature set | Euc 3 | Euc 5 | Euc 9 | Euc 15 | Cos 3 | Cos 5 | Cos 9 | Cos 15 | Chosen | TEST |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| Colour | 13.18 | 13.32 | 10.46 | 11.68 | 13.32 | 13.45 | 12.23 | 11.55 | cos 5 | 5.70 |
+| LBP | 8.97 | 9.38 | 8.56 | 8.83 | 8.97 | 9.78 | 10.46 | 10.19 | cos 9 | 7.28 |
+| GLCM | 7.07 | 6.39 | 7.07 | 6.25 | 6.66 | 6.52 | 7.20 | 8.56 | cos 15 | 5.40 |
+| HOG | 8.15 | 7.61 | 7.34 | 7.20 | 11.96 | 11.01 | 10.60 | 11.14 | cos 3 | 7.85 |
+| Pooled HOG | 7.88 | 7.74 | 6.25 | 7.34 | 8.70 | 8.42 | 8.15 | 9.38 | cos 15 | 6.43 |
+| All handcrafted | 12.64 | 11.41 | 11.28 | 11.68 | 13.32 | 13.86 | 12.91 | 13.45 | cos 5 | 8.72 |
+| Swin-Tiny | 89.81 | 89.13 | 88.32 | 88.72 | 90.49 | 91.17 | 91.71 | 91.71 | cos 9 | 90.41 |
+| BoVW | 8.15 | 7.20 | 7.07 | 7.88 | 9.78 | 9.51 | 11.01 | 10.33 | cos 9 | 8.20 |
+| ALL | 77.31 | 78.67 | 78.53 | 78.26 | 80.03 | 82.20 | 83.42 | 85.19 | cos 15 | 81.28 |
+
+Source: `results/knn/table_1_3_knn_grid_val.csv`, `table_1_3_chosen_test.csv`. Figure: `results/knn/fig_val_acc_vs_k.png`.
+
+*Interpretation:* cosine wins for every set. After standardisation, cosine compares which features are high or low relative to each other and ignores the vector's overall length. That length mostly reflects contrast and brightness (colour, HOG), the number of keypoints (BoVW) or activation scale (Swin-Tiny), none of which identify the breed. ALL gains the most (+6.5 points over its best Euclidean setting). Among single descriptors, HOG gains the most (+3.8 points), because its 1,764 block-normalised values form long vectors in which a few strong edges dominate the Euclidean length. Larger K helps the noisier sets (GLCM, Pooled HOG, ALL), where single neighbours are unreliable and averaging over more votes reduces variance. Swin-Tiny is flat in K, because its neighbourhoods are already clean.
+
+### Table 1.4: mRMR on ALL (K-NN cosine, K = 15 from Table 1.3)
+| k | VAL acc | TEST acc | TEST F1 | Selection time | Handcrafted / Swin-Tiny / BoVW |
+|---:|---:|---:|---:|---:|---|
+| 20 | 84.24% | 81.14% | 0.804 | 24.9 s | 0 / 20 / 0 |
+| **50** | **89.54%** | 86.37% | 0.858 | 40.5 s | 0 / 50 / 0 |
+| 100 | 89.13% | 88.31% | 0.880 | 81.2 s | 0 / 100 / 0 |
+| all 3,198 | 85.19% | 81.28% | 0.807 | n/a | 2,330 / 768 / 100 |
+
+Package: `mrmr-selection` 0.2.8, F-statistic relevance, mean absolute Pearson correlation redundancy, combined as a ratio. Source: `results/mrmr/table_1_4_mrmr.csv`. Figures: `results/mrmr/fig_mrmr_val_acc_vs_k.png`, `fig_mrmr_selected_per_descriptor.png`.
+
+*Interpretation:* every selected feature is a Swin-Tiny activation, because their F-statistics are far larger than those of any handcrafted or BoVW column, so the relevance term decides. Selecting 50 columns removes the handcrafted dimensions that dilute the distance and beats full ALL by 4.4 points on VAL and 5.1 on TEST, at 1.6% of the memory. k = 100 is slightly better on TEST, but k was chosen on VAL (k = 50), and that choice is kept. Selection time grows roughly linearly with k.
+
+### Table 1.5: cost
+| Item | Extraction ms/image | Memory | Other |
+|---|---:|---:|---|
+| Handcrafted (all) | 16.95 | 65.3 MB matrices | resize + median 3.2 ms; colour 6.9, LBP 8.3, GLCM 5.5, HOG 4.5, pooled HOG 4.7 (each incl. preprocessing) |
+| Swin-Tiny | 120.8 (CPU, batch 1) | 21.6 MB matrices; 105.2 MB model | 27.5 M parameters |
+| BoVW (V = 100) | 27.4 | 2.8 MB | vocabulary fit 6.3 s |
+| mRMR k = 20 / 50 / 100 | n/a | 0.6 / 1.4 / 2.8 MB | 24.9 / 40.5 / 81.2 s |
+| K-NN | n/a | n/a | 0.07–0.29 ms per query, nearly independent of K |
+
+Hardware: Windows 10, Intel CPU (12 logical cores), Python 3.10, PyTorch 2.14.1+cpu. The Swin-Tiny TRAIN/VAL extraction (230.5 ms per image) and BoVW ran on different machines. Source: `results/table_1_5_cost.csv`. Figure: `results/fig_accuracy_vs_cost_m1.png`.
+
+*Interpretation:* extraction dominates the cost, since K-NN prediction is two to three orders of magnitude cheaper. Swin-Tiny is the most expensive extractor but has by far the best accuracy per millisecond. mRMR adds a one-off TRAIN cost of under 1.5 minutes and makes prediction cheaper.
+
+### Required figures
+`results/fig_pre_*.png`; `results/preprocessing_all/full/fig_preprocessing_all.png`; `results/figures/fig_descriptors_by_breed.png`; `results/knn/fig_val_acc_vs_k.png`; `results/mrmr/fig_mrmr_val_acc_vs_k.png`; `results/knn/fig_confusion_{val,test}.png`; `results/figures/fig_hog_lbp_keypoints.png`, `results/figures/bovw_keypoints.png`; `results/fig_accuracy_vs_cost_m1.png`.
 
 ## 7. Discussion
-What worked, what did not and why. Accuracy against cost. Limitations: one fixed split, CPU timings, handcrafted descriptors at 64 × 64, and a SIFT vocabulary that ignores colour.
+What worked: frozen Swin-Tiny features with a cosine K-NN (90.4% TEST without any training), and mRMR as a way to discard weak dimensions from ALL. What did not: handcrafted descriptors and BoVW stay below 9% on TEST. Global colour and texture statistics at 64 × 64 cannot separate 37 breeds whose differences are in shape and fine detail, against varied backgrounds. Concatenating everything (ALL) hurt, because unweighted K-NN gives every standardised column the same say.
+
+Accuracy against cost: the best accuracy per millisecond is Swin-Tiny. Handcrafted features are 7× cheaper but about 10× less accurate.
+
+Limitations: one fixed split, and a VAL set that shares near-duplicate photo series with TRAIN, so VAL overestimates generalisation for weak features (see Table 1.2). CPU timings measured on more than one machine. Handcrafted descriptors computed at 64 × 64 on the whole image, background included. A greyscale SIFT vocabulary that ignores colour.
 
 ## 8. Individual contributions
 One row per member: files and commits.

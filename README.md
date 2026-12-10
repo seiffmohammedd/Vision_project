@@ -4,7 +4,7 @@
 
 Oxford-IIIT Pet: 37-breed classification with handcrafted, transformer and bag-of-visual-words features, mRMR feature selection and our own nearest-neighbour classifiers (Milestone 1), then fine-tuned classifiers and segmentation (Milestone 2).
 
-Updated 10 December 2026. The README file was renamed from `README .md` (with a space) to `README.md`, so GitHub now shows it on the repository page.
+Updated 10 December 2026. **Milestone 1 has been run in full** (VAL and TEST stages, results in `features/` and `results/`). The headline numbers are in [section 1b](#1b-milestone-1-results). The README file was renamed from `README .md` (with a space) to `README.md`, so GitHub now shows it on the repository page.
 
 ---
 
@@ -12,6 +12,7 @@ Updated 10 December 2026. The README file was renamed from `README .md` (with a 
 
 0. [Quick start: finish Milestone 1 in two commands](#0-quick-start-finish-milestone-1-in-two-commands)
 1. [Milestone 1 status against the brief](#1-milestone-1-status-against-the-brief)
+1b. [Milestone 1 results](#1b-milestone-1-results)
 2. [Setup](#2-setup)
 3. [Dataset and fixed splits](#3-dataset-and-fixed-splits)
 4. [Repository layout and files](#4-repository-layout-and-files)
@@ -34,7 +35,7 @@ Updated 10 December 2026. The README file was renamed from `README .md` (with a 
 
 ## 0. Quick start: finish Milestone 1 in two commands
 
-All Milestone 1 code is in place. The steps that are still missing need the images, so they must run on a machine that has the dataset (section 3). Run everything from the **repository root**. On Windows use `py -3.12` in place of `python`.
+**Status: both stages were run on 10 December 2026 and their outputs are committed. Do not run `--final-test` again:** TEST has been used once, and the choices are frozen in `results/knn/knn_decisions.json` and `results/mrmr/mrmr_metadata.json`. The commands below document how the results were produced and how to reproduce them on a machine that has the dataset (section 3). Run everything from the **repository root**. On Windows use `py -3.12` in place of `python`.
 
 ```bash
 python -m pip install -r requirements.txt          # once (see section 2 for CPU-only PyTorch)
@@ -64,7 +65,7 @@ What `run_milestone1.py` does, in order (each step prints the exact command, so 
 
 The first Swin-Tiny run downloads `swin_t-704ceda3.pth` (about 108 MB) from `download.pytorch.org` into the PyTorch cache. Do not commit it. `--force` re-extracts caches that already exist (normally not needed).
 
-After both stages: commit `features/` and `results/`, re-run the demo notebook (section 15), fill in the report numbers, export the report to PDF and tag `m1-final` (section 17).
+Remaining after the run: finish the report text (section 15), export it to PDF and tag `m1-final` (section 17).
 
 ---
 
@@ -78,23 +79,90 @@ Checked item by item against `Project Description_Fall 26.pdf` (Milestone 1, sec
 | 1) Preprocessing from scratch: mean/Gaussian/median, equalisation, stretching, normalisation, 128/96/64 | `src/preprocess.py`, `src/run_table_1_1_all.py`, `src/run_preprocessing_combinations.py` | ✅ Done, Table 1.1 in `results/preprocessing_all/full/` |
 | Example images + histograms before/after each step | `src/make_preprocessing_figures.py` → `results/fig_pre_filters.png`, `fig_pre_contrast.png`, `fig_pre_resize.png` | ✅ Done |
 | 2) Colour stats + RGB/hue histograms; uniform LBP (global + grid); GLCM; HOG with block norm; pooled HOG; separate tested functions | `src/color.py`, `src/lbp.py`, `src/glcm.py`, `src/hog.py`, `src/handcrafted.py`; tests in `tests/` | ✅ Done |
-| Final handcrafted cache (TRAIN/VAL/TEST) with the chosen preprocessing | `src/extract_handcrafted.py` | 🟡 Code done and tested; **run it locally** (needs images) |
-| 3) Frozen ImageNet ViT, 224 × 224, ImageNet norm, no head, one vector per image, cached once, network and weights stated | `src/transformer.py`, `src/run_transformer_baseline.py` (TRAIN/VAL), `src/extract_transformer.py` (TEST) | 🟡 TRAIN/VAL cached; **TEST cache: run locally** |
+| Final handcrafted cache (TRAIN/VAL/TEST) with the chosen preprocessing | `src/extract_handcrafted.py` | ✅ Done, `features/handcrafted/` (2,330 columns) |
+| 3) Frozen ImageNet ViT, 224 × 224, ImageNet norm, no head, one vector per image, cached once, network and weights stated | `src/transformer.py`, `src/run_transformer_baseline.py` (TRAIN/VAL), `src/extract_transformer.py` (TEST) | ✅ Done, TRAIN/VAL/TEST cached |
 | 4) BoVW: SIFT, TRAIN-only k-means on ≤ 200 descriptors/image, V ∈ {100, 200, 500} on VAL, L1 histogram | `src/bovw.py`, `src/run_bovw.py` | ✅ Done, V = 100, TRAIN/VAL/TEST cached |
-| 5) .npy matrices + labels for TRAIN/VAL/TEST per method and ALL; JSON feature dictionary; time per image | `src/build_all.py`, per-method `feature_dictionary.json` and `extraction_cost.json` | 🟡 Code done; ALL is built by step 5 once the caches exist |
-| 6) mRMR with a library on ALL, TRAIN only, k ∈ {20, 50, 100} on VAL, original values to the classifier | `src/mrmr_select.py`, `src/run_mrmr.py` | 🟡 Code done; checked on Swin-Tiny + BoVW; official run is step 7 |
-| 7) NumPy 1-NN and K-NN, TRAIN standardisation, vectorised, tie → nearest, grid K × distance per set, TEST once | `src/knn.py`, `src/metrics.py`, `src/run_knn_tables.py` | 🟡 Code done; Swin-Tiny and BoVW done on VAL; all nine sets come from step 6 |
-| Table 1.2 Feature sets | `results/knn/table_1_2_feature_sets.csv` | 🟡 Produced by the VAL + TEST stages |
-| Table 1.3 K-NN grid | `results/knn/table_1_3_knn_grid_val.csv`, `table_1_3_chosen_test.csv` | 🟡 Produced by the VAL + TEST stages |
-| Table 1.4 Feature selection | `results/mrmr/table_1_4_mrmr.csv` | 🟡 Produced by the VAL + TEST stages |
-| Table 1.5 Cost | `src/run_cost_table.py` → `results/table_1_5_cost.csv` | 🟡 Produced by step 9 |
-| Required figures | see section 13 | 🟡 Scripts done; regenerated by the run |
+| 5) .npy matrices + labels for TRAIN/VAL/TEST per method and ALL; JSON feature dictionary; time per image | `src/build_all.py`, per-method `feature_dictionary.json` and `extraction_cost.json` | ✅ Done, `features/all/` (3,198 columns), `features/feature_dictionary.json` |
+| 6) mRMR with a library on ALL, TRAIN only, k ∈ {20, 50, 100} on VAL, original values to the classifier | `src/mrmr_select.py`, `src/run_mrmr.py` | ✅ Done, k = 50 chosen on VAL |
+| 7) NumPy 1-NN and K-NN, TRAIN standardisation, vectorised, tie → nearest, grid K × distance per set, TEST once | `src/knn.py`, `src/metrics.py`, `src/run_knn_tables.py` | ✅ Done, all nine feature sets, TEST evaluated once |
+| Table 1.2 Feature sets | `results/knn/table_1_2_feature_sets.csv` | ✅ Done |
+| Table 1.3 K-NN grid | `results/knn/table_1_3_knn_grid_val.csv`, `table_1_3_chosen_test.csv` | ✅ Done |
+| Table 1.4 Feature selection | `results/mrmr/table_1_4_mrmr.csv` | ✅ Done |
+| Table 1.5 Cost | `src/run_cost_table.py` → `results/table_1_5_cost.csv` | ✅ Done |
+| Required figures | see section 13 | ✅ Done |
 | Repository with src/, tests/, features/, results/, notebooks/, report/ | all present | ✅ |
-| Demonstration notebook reproducing one table in a few minutes | `notebooks/m1_demo_table_1_3.ipynb` (Table 1.3 in under a second from the caches) | ✅ Done (re-run after the caches are complete) |
-| Report PDF in report/ | `report/milestone1_report_draft.md` (methods, protocol, architecture, JSON schema filled in) | 🟡 Team: add numbers + interpretation, export PDF |
+| Demonstration notebook reproducing one table in a few minutes | `notebooks/m1_demo_table_1_3.ipynb` (Table 1.3 for all nine sets in about a second from the caches) | ✅ Done, executed with the official caches |
+| Report PDF in report/ | `report/milestone1_report_draft.md` (all numbers and a first interpretation filled in) | 🟡 Team: review the text, add figures and contributions, export PDF |
 | Tag `m1-final` | n/a | ⬜ After review |
 
-**Why some items are still 🟡:** the dataset is not in the repository (by design) and could not be downloaded in the cloud environment used for this update, so the image-dependent steps could not be executed there. All code for them was tested end to end on a synthetic image set with the same file layout. Running the two commands in section 0 completes them.
+Hardware of the official run: Windows 10, Intel CPU (Family 6 Model 158, 12 logical CPUs), Python 3.10.11, NumPy 2.2.6, PyTorch 2.14.1+cpu, no GPU. The earlier Swin-Tiny TRAIN/VAL extraction and the BoVW run were done on other machines; each JSON records its own hardware.
+
+---
+
+## 1b. Milestone 1 results
+
+Official run of 10 December 2026. All choices were made on VAL and frozen before TEST was read, and TEST was evaluated once. Every number comes from the CSV named under each table.
+
+### Table 1.2: feature sets (chosen K-NN from Table 1.3)
+
+| Feature set | Features | 1-NN VAL acc / F1 | K-NN VAL acc / F1 | 1-NN TEST acc / F1 | K-NN TEST acc / F1 | K-NN setting |
+|---|---:|---:|---:|---:|---:|---|
+| Colour | 56 | 12.77% / 0.128 | 13.45% / 0.133 | 5.45% / 0.055 | 5.70% / 0.057 | cosine, K = 5 |
+| LBP | 306 | 8.56% / 0.085 | 10.46% / 0.094 | 5.89% / 0.058 | 7.28% / 0.066 | cosine, K = 9 |
+| GLCM | 60 | 7.07% / 0.071 | 8.56% / 0.082 | 4.72% / 0.047 | 5.40% / 0.052 | cosine, K = 15 |
+| HOG | 1,764 | 7.88% / 0.076 | 11.96% / 0.120 | 6.19% / 0.062 | 7.85% / 0.078 | cosine, K = 3 |
+| Pooled HOG | 144 | 8.02% / 0.078 | 9.38% / 0.091 | 4.72% / 0.048 | 6.43% / 0.063 | cosine, K = 15 |
+| All handcrafted | 2,330 | 12.36% / 0.123 | 13.86% / 0.137 | 6.43% / 0.065 | 8.72% / 0.086 | cosine, K = 5 |
+| **Swin-Tiny (frozen)** | 768 | **89.81% / 0.897** | **91.71% / 0.916** | **87.41% / 0.873** | **90.41% / 0.902** | cosine, K = 9 |
+| BoVW (V = 100) | 100 | 7.88% / 0.076 | 11.01% / 0.105 | 5.94% / 0.057 | 8.20% / 0.078 | cosine, K = 9 |
+| ALL | 3,198 | 73.37% / 0.727 | 85.19% / 0.849 | 70.56% / 0.698 | 81.28% / 0.807 | cosine, K = 15 |
+
+Source: `results/knn/table_1_2_feature_sets.csv`. Confusion matrices: `results/knn/fig_confusion_{val,test}.png`. Chance level is 2.7% (37 breeds).
+
+### Table 1.3: K-NN grid on VAL (accuracy %), chosen setting in bold
+
+| Feature set | Euclid K=3 | 5 | 9 | 15 | Cosine K=3 | 5 | 9 | 15 | TEST (chosen) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Colour | 13.18 | 13.32 | 10.46 | 11.68 | 13.32 | **13.45** | 12.23 | 11.55 | 5.70 |
+| LBP | 8.97 | 9.38 | 8.56 | 8.83 | 8.97 | 9.78 | **10.46** | 10.19 | 7.28 |
+| GLCM | 7.07 | 6.39 | 7.07 | 6.25 | 6.66 | 6.52 | 7.20 | **8.56** | 5.40 |
+| HOG | 8.15 | 7.61 | 7.34 | 7.20 | **11.96** | 11.01 | 10.60 | 11.14 | 7.85 |
+| Pooled HOG | 7.88 | 7.74 | 6.25 | 7.34 | 8.70 | 8.42 | 8.15 | **9.38** | 6.43 |
+| All handcrafted | 12.64 | 11.41 | 11.28 | 11.68 | 13.32 | **13.86** | 12.91 | 13.45 | 8.72 |
+| Swin-Tiny | 89.81 | 89.13 | 88.32 | 88.72 | 90.49 | 91.17 | **91.71** | 91.71 | 90.41 |
+| BoVW | 8.15 | 7.20 | 7.07 | 7.88 | 9.78 | 9.51 | **11.01** | 10.33 | 8.20 |
+| ALL | 77.31 | 78.67 | 78.53 | 78.26 | 80.03 | 82.20 | 83.42 | **85.19** | 81.28 |
+
+Source: `results/knn/table_1_3_knn_grid_val.csv`, `table_1_3_chosen_test.csv`. Figure: `results/knn/fig_val_acc_vs_k.png`. Swin-Tiny ties at cosine K = 9 and K = 15, and the rule picks the smaller K.
+
+**Cosine beats Euclidean for every feature set.** After TRAIN standardisation, cosine compares the pattern across features and ignores the overall magnitude, which varies with image contrast and brightness (handcrafted), with the number of keypoints (BoVW, already L1-normalised) and with activation scale (Swin-Tiny). The largest gain is on ALL (78.67% → 85.19%). Euclidean distance on ALL is dominated by the 2,330 noisy handcrafted dimensions, and cosine with a larger K recovers much of the Swin-Tiny structure.
+
+### Table 1.4: mRMR on ALL (K-NN cosine, K = 15, the Table 1.3 choice for ALL)
+
+| k | VAL acc | VAL F1 | TEST acc | TEST F1 | Selection time | Selected: handcrafted / Swin-Tiny / BoVW |
+|---:|---:|---:|---:|---:|---:|---|
+| 20 | 84.24% | 0.838 | 81.14% | 0.804 | 24.9 s | 0 / 20 / 0 |
+| **50 (chosen on VAL)** | **89.54%** | 0.893 | 86.37% | 0.858 | 40.5 s | 0 / 50 / 0 |
+| 100 | 89.13% | 0.888 | 88.31% | 0.880 | 81.2 s | 0 / 100 / 0 |
+| all 3,198 (no selection) | 85.19% | 0.849 | 81.28% | 0.807 | n/a | 2,330 / 768 / 100 |
+
+Source: `results/mrmr/table_1_4_mrmr.csv`, `selected_features_k*.csv`. Figures: `results/mrmr/fig_mrmr_val_acc_vs_k.png`, `fig_mrmr_selected_per_descriptor.png`. **mRMR picked only Swin-Tiny columns**, because their ANOVA F-relevance is far higher than any handcrafted or BoVW column. 50 selected columns beat the full ALL set by 4.4 points on VAL and 5.1 points on TEST, so removing the weak handcrafted dimensions helps the distance. k = 100 scored higher on TEST (88.31%), but k was chosen on VAL and stays 50.
+
+### Table 1.5: cost (summary; full table in `results/table_1_5_cost.csv`)
+
+| Item | Extraction ms/image | Matrix memory (TRAIN+VAL+TEST) | Other |
+|---|---:|---:|---|
+| Handcrafted, all five descriptors | 16.95 (incl. 3.2 ms resize + median) | 65.3 MB | Colour 6.9, LBP 8.3, GLCM 5.5, HOG 4.5, Pooled HOG 4.7 ms (each incl. preprocessing) |
+| Swin-Tiny (frozen, CPU, batch 1) | 120.8 (TEST run) | 21.6 MB | 27.5 M parameters, 105.2 MB model |
+| BoVW (SIFT, V = 100) | 27.4 (incl. image loading) | 2.8 MB | k-means vocabulary fit 6.3 s |
+| mRMR k = 20 / 50 / 100 | n/a | 0.6 / 1.4 / 2.8 MB | selection 24.9 / 40.5 / 81.2 s on TRAIN |
+| K-NN prediction | 0.07–0.29 ms per query | n/a | about 0.13–0.14 ms on average for every K; grows with the dimension (ALL 0.29 ms, Swin-Tiny 0.11 ms) |
+
+Figure: `results/fig_accuracy_vs_cost_m1.png`. Swin-Tiny costs about 7× the extraction time of all handcrafted features and gives about 10× the accuracy. The K-NN prediction time is negligible next to extraction.
+
+### Why VAL is higher than TEST for handcrafted features and BoVW
+
+Handcrafted and BoVW accuracy drop by roughly 25–60% (relative) from VAL to TEST, while Swin-Tiny only drops about 1 point. `src/check_val_test_gap.py` (`results/val_test_gap_analysis.csv`) shows the reason. Images are numbered within each breed, and the brief's VAL is a random part of the official trainval list, so **99.2% of VAL images have a same-breed TRAIN image within 3 numbers** (median gap 1). Adjacent numbers are often the same pet or the same photo series. Only **10.8% of TEST images** do (median gap 18). Of the correct handcrafted 1-NN predictions on VAL, **30% match such an adjacent-number TRAIN image**, against 1% on TEST. Without those matches, handcrafted 1-NN VAL accuracy would be 8.7%, close to the 6.4% on TEST. So a large share of the handcrafted VAL accuracy comes from near-duplicate photos rather than breed appearance, while Swin-Tiny generalises to new pets. This follows from the splits that the brief prescribes. It is not leakage (no TEST information was used), but it means VAL overestimates generalisation for weak features, which the report should state.
 
 ---
 
@@ -185,6 +253,7 @@ report/       milestone reports
 | `src/run_knn_tables.py` | Tables 1.2 and 1.3 (VAL, then TEST once), confusion matrices, VAL-vs-K figure, K-NN cost |
 | `src/mrmr_select.py`, `src/run_mrmr.py` | Table 1.4 and mRMR cost |
 | `src/run_cost_table.py` | Table 1.5 and the accuracy-vs-cost figure |
+| `src/check_val_test_gap.py` | analysis of the VAL-vs-TEST gap (adjacent image numbers in TRAIN) |
 
 ---
 
@@ -285,7 +354,7 @@ Pipeline: RGB → bicubic resize to 224 × 224 → [0, 1] → ImageNet normalisa
 
 Architecture (for the report's block diagram): 224 × 224 × 3 → 4 × 4 patch embedding (56 × 56 × 96) → stage 1: 2 blocks (56 × 56 × 96) → merge → stage 2: 2 blocks (28 × 28 × 192) → merge → stage 3: 6 blocks (14 × 14 × 384) → merge → stage 4: 2 blocks (7 × 7 × 768) → LayerNorm → average pool → 768. **27,519,354 parameters** in the head-removed backbone (105.2 MB float32). The removed 1000-class head has 769,000. Every layer is pretrained and frozen, and no new head is attached. The names `swin_t_000 … swin_t_767` are learned coordinates with no individual physical meaning.
 
-Results so far (full TRAIN/VAL, `features/transformer/transformer_baseline.csv`): **1-NN VAL accuracy 89.81 %** (661/736), macro-F1 0.8965. Extraction 230.5 ms per image on CPU (Windows 10, Intel, batch 1, excluding image and model loading). The 100-image smoke test (78.00 %) is in `results/transformer/quick_100/` and is not an official result.
+Baseline run (full TRAIN/VAL, `features/transformer/transformer_baseline.csv`): **1-NN VAL accuracy 89.81 %** (661/736), macro-F1 0.8965, extraction 230.5 ms per image on one Windows CPU. The TEST cache (`extract_transformer.py`) ran on a faster Windows CPU at 120.8 ms per image (batch 1, excluding image and model loading). Both timings are kept with their hardware. The 100-image smoke test (78.00 %) is in `results/transformer/quick_100/` and is not an official result.
 
 ```bash
 python src/test_transformer_example.py                 # single-image smoke test
@@ -400,14 +469,14 @@ Outputs in `results/knn/`:
 
 With `--evaluate-test` the script reads the frozen choices from `knn_decisions.json` and never re-chooses. It refuses to run if there is no frozen choice for a set.
 
-**Results so far** (Swin-Tiny and BoVW, the caches already in the repository; `results/knn_partial_transformer_bovw/`, VAL only):
+**Official results:** see [section 1b](#1b-milestone-1-results). The earlier partial run on Swin-Tiny and BoVW only (`results/knn_partial_transformer_bovw/`) gave the same numbers for those two sets:
 
 | Feature set | Features | 1-NN VAL | Euclid K=3/5/9/15 | Cosine K=3/5/9/15 | Chosen | K-NN VAL | Macro-F1 |
 |---|---:|---:|---|---|---|---:|---:|
 | Swin-Tiny | 768 | 89.81% | 89.81 / 89.13 / 88.32 / 88.72 | 90.49 / 91.17 / **91.71** / 91.71 | cosine, K = 9 | **91.71%** | 0.9160 |
 | BoVW (V = 100) | 100 | 7.88% | 8.15 / 7.20 / 7.07 / 7.88 | 9.78 / 9.51 / **11.01** / 10.33 | cosine, K = 9 | 11.01% | 0.1047 |
 
-Cosine distance suits both. Swin-Tiny activations and L1 word histograms carry their information in the direction of the vector, while the overall magnitude varies from image to image. For the handcrafted sets the comparison comes from the official run.
+Cosine distance won for all nine feature sets in the official run (section 1b).
 
 ---
 
@@ -433,7 +502,9 @@ python src/run_mrmr.py --knn-k K --knn-metric M --evaluate-test   # TEST, once
 
 `run_milestone1.py` passes K and M automatically. Outputs in `results/mrmr/`: `table_1_4_mrmr.csv` (VAL/TEST accuracy and macro-F1, selection time, prediction time, selected count per method and per descriptor), `table_1_5_mrmr_cost.csv`, `selected_features_k{20,50,100}.csv` (rank, ALL index, name, method, descriptor, F relevance), `selected_features_per_descriptor.csv`, `mrmr_metadata.json`, **`fig_mrmr_val_acc_vs_k.png`** (required figure), `fig_mrmr_selected_per_descriptor.png`, and after TEST `test_predictions_k<k>.csv` and `test_confusion_k<k>.csv`.
 
-**Pipeline check so far** (not Table 1.4: Swin-Tiny + BoVW only, 868 columns, VAL; `results/mrmr_partial_transformer_bovw/`, K-NN cosine K = 9):
+**Official Table 1.4:** see [section 1b](#1b-milestone-1-results) (chosen k = 50: 89.54% VAL, 86.37% TEST, only Swin-Tiny columns selected).
+
+Earlier pipeline check (not Table 1.4: Swin-Tiny + BoVW only, 868 columns, VAL; `results/mrmr_partial_transformer_bovw/`, K-NN cosine K = 9):
 
 | k | VAL accuracy | Macro-F1 | Selection time | Selected: Swin-Tiny / BoVW |
 |---:|---:|---:|---:|---|
@@ -442,7 +513,7 @@ python src/run_mrmr.py --knn-k K --knn-metric M --evaluate-test   # TEST, once
 | 100 | **90.49%** | 0.9030 | 16.6 s | 100 / 0 |
 | all 868 | 92.53% | n/a | n/a | 768 / 100 |
 
-No BoVW word was selected, because the Swin-Tiny columns have far larger F-statistics. Expect the same for the handcrafted columns on the official ALL.
+No BoVW word was selected, because the Swin-Tiny columns have far larger F-statistics. The official run confirmed this for the handcrafted columns too.
 
 ---
 
@@ -462,12 +533,12 @@ The script collects (it does not re-time) extraction time per image and matrix m
 |---|---|---|
 | Example images + histograms before/after each preprocessing step | `results/fig_pre_filters.png`, `fig_pre_contrast.png`, `fig_pre_resize.png` | `make_preprocessing_figures.py` ✅ |
 | 1-NN VAL accuracy per preprocessing change | `results/preprocessing_all/full/fig_preprocessing_all.png`, `results/fig_preprocessing_val_acc.png` | `run_table_1_1_all.py` ✅ |
-| Colour and LBP histograms and GLCM statistics, several breeds | `results/figures/fig_descriptors_by_breed.png`, `glcm_stats_by_breed.csv` (final settings); older: `color_histograms.png`, `lbp_histograms.png`, `glcm_comparison.png` | `make_m1_figures.py` (run step 8) |
-| VAL accuracy versus K for every feature set | `results/knn/fig_val_acc_vs_k.png` | `run_knn_tables.py` (step 6) |
-| VAL accuracy versus k for mRMR | `results/mrmr/fig_mrmr_val_acc_vs_k.png` | `run_mrmr.py` (step 7) |
-| Confusion matrices | `results/knn/fig_confusion_val.png`, `fig_confusion_test.png` | `run_knn_tables.py` |
-| Example images with HOG, LBP and keypoint visualisations | `results/figures/fig_hog_lbp_keypoints.png`, `results/figures/bovw_keypoints.png` | `make_m1_figures.py`, `run_bovw.py` |
-| Accuracy versus cost (Milestone 1 part) | `results/fig_accuracy_vs_cost_m1.png` | `run_cost_table.py` (step 9) |
+| Colour and LBP histograms and GLCM statistics, several breeds | `results/figures/fig_descriptors_by_breed.png`, `glcm_stats_by_breed.csv` (final settings); older: `color_histograms.png`, `lbp_histograms.png`, `glcm_comparison.png` | `make_m1_figures.py` ✅ |
+| VAL accuracy versus K for every feature set | `results/knn/fig_val_acc_vs_k.png` | `run_knn_tables.py` ✅ |
+| VAL accuracy versus k for mRMR | `results/mrmr/fig_mrmr_val_acc_vs_k.png` | `run_mrmr.py` ✅ |
+| Confusion matrices | `results/knn/fig_confusion_val.png`, `fig_confusion_test.png`, `results/mrmr/test_confusion_k50.csv` | `run_knn_tables.py` ✅ |
+| Example images with HOG, LBP and keypoint visualisations | `results/figures/fig_hog_lbp_keypoints.png`, `results/figures/bovw_keypoints.png` | `make_m1_figures.py`, `run_bovw.py` ✅ |
+| Accuracy versus cost (Milestone 1 part) | `results/fig_accuracy_vs_cost_m1.png` | `run_cost_table.py` ✅ |
 
 ---
 
@@ -492,8 +563,8 @@ python -m pytest tests -q        # 75 tests, about 10 s
 
 ## 15. Demo notebook and report
 
-- `notebooks/m1_demo_table_1_3.ipynb` reproduces **Table 1.3** (the K-NN grid on VAL, chosen setting, VAL-vs-K plot) from the cached features in under a minute. Run it with `jupyter notebook notebooks/m1_demo_table_1_3.ipynb` or `jupyter nbconvert --to notebook --execute --inplace notebooks/m1_demo_table_1_3.ipynb`. It currently shows Swin-Tiny and BoVW. Re-run it after section 0 to include all nine sets.
-- `report/milestone1_report_draft.md` has every report section from the brief. Methods, protocol, the Swin-Tiny architecture with its parameter count and the JSON schema are written. Each result points to the CSV or figure it comes from. Export the final version to `report/Milestone1_Report.pdf`. `report/Milestone1_Preprocessing_Section.docx` holds the preprocessing section.
+- `notebooks/m1_demo_table_1_3.ipynb` reproduces **Table 1.3** (the K-NN grid on VAL, chosen setting, VAL-vs-K plot) from the cached features in under a minute. Run it with `jupyter notebook notebooks/m1_demo_table_1_3.ipynb` or `jupyter nbconvert --to notebook --execute --inplace notebooks/m1_demo_table_1_3.ipynb`. It has been executed with the official caches and shows all nine feature sets.
+- `report/milestone1_report_draft.md` has every report section from the brief, with the official numbers, a first interpretation paragraph per table, the Swin-Tiny architecture and the JSON schema. The team still needs to review the wording, insert the figures and write the contributions section. Export the final version to `report/Milestone1_Report.pdf`. `report/Milestone1_Preprocessing_Section.docx` holds the preprocessing section.
 
 ---
 
