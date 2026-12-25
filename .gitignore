@@ -6,3 +6,7 @@ data/
 features/*_smoke/
 results/*_smoke/
 .ipynb_checkpoints/
+# model weights and virtual environments
+*.pt
+*.pth
+.venv/

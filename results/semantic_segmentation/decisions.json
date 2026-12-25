@@ -1,0 +1,47 @@
+{
+  "chosen": {
+    "learning_rate": 0.0001,
+    "epoch_budget": 16,
+    "best_epoch": 12,
+    "val_loss": 0.171084939137749,
+    "val_mean_iou": 0.8114970859961321,
+    "val_iou_pet": 0.8929617681102229,
+    "val_iou_background": 0.9441948728948556,
+    "val_iou_border": 0.5973346169833178,
+    "val_pixel_accuracy": 0.9371424343274988,
+    "training_minutes": 40.88771893833346
+  },
+  "rule": "highest VAL mean IoU over learning rate, epoch budget and epoch",
+  "checkpoint": "lr0.0001_ep16_best.pt",
+  "fixed": {
+    "loss": "pixel-wise cross-entropy, no class weights",
+    "optimiser": "AdamW",
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "schedule": "cosine to 0",
+    "seed": 42,
+    "input": "256x256"
+  },
+  "model": {
+    "parameters": 24521763,
+    "parameters_pretrained_encoder": 21284672,
+    "parameters_new_decoder_and_head": 3237091,
+    "trainable_parameters": 24521763,
+    "size_mb": 93.61669540405273
+  },
+  "images": {
+    "train": 2944,
+    "val": 736
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "logical_cpus": 12,
+    "gpu": "Quadro P1000",
+    "python": "3.10.11",
+    "torch": "2.14.0+cu126",
+    "numpy": "2.2.6"
+  },
+  "inference_ms_gpu": 34.73975000088103,
+  "inference_ms_cpu": 237.03560000103607
+}

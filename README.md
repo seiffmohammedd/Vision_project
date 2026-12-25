@@ -30,6 +30,7 @@ Updated 10 December 2026. **Milestone 1 has been run in full** (VAL and TEST sta
 16. [Rules we follow](#16-rules-we-follow)
 17. [Submission and tagging](#17-submission-and-tagging)
 18. [Milestone 2 (next phase)](#18-milestone-2-next-phase)
+18b. [Semantic segmentation (Table 2.2)](#18b-semantic-segmentation-table-22)
 
 ---
 
@@ -597,6 +598,38 @@ Seed 42 everywhere a seed applies. Script entry points are guarded by `if __name
 Same splits, PyTorch, our own training and evaluation loops.
 
 - **Classifiers:** fine-tune three ImageNet-pretrained networks at 224 × 224 (one CNN such as ResNet-50 or EfficientNet-B0, one transformer, one of our choice) with the same augmentation, loss, optimiser, epoch budget and VAL early stopping. At most 8 trials per model. Report parameters, size, training and inference time, and compare with the best Milestone 1 K-NN. Then tune at least five hyper-parameters of the best model with a random search of at most 30 trials on VAL, and score its TEST result once.
-- **Semantic segmentation:** an encoder-decoder (U-Net, DeepLabV3 or SegFormer) for the three trimap classes at 256 × 256 (nearest-neighbour for masks), pixel-wise cross-entropy. Report mIoU, per-class IoU and pixel accuracy on VAL and TEST.
+- **Semantic segmentation:** an encoder-decoder (U-Net, DeepLabV3 or SegFormer) for the three trimap classes at 256 × 256 (nearest-neighbour for masks), pixel-wise cross-entropy. Report mIoU, per-class IoU and pixel accuracy on VAL and TEST. **✅ Done, see section 18b.**
 - **Instance segmentation:** COCO-pretrained torchvision Mask R-CNN, one pet class, targets built from the trimap (state whether border pixels are merged). Report box and mask AP at 0.5 and 0.5:0.95, and compare pet IoU with the semantic model on the same TEST images.
 - Tables 2.1–2.4, training and validation curves, VAL accuracy against each hyper-parameter, confusion matrices, predictions next to ground truth, and accuracy against cost for both milestones. Tag `m2-final`.
+
+---
+
+## 18b. Semantic segmentation (Table 2.2)
+
+U-Net with an ImageNet-pretrained ResNet-34 encoder (24.5 M parameters), trained with pixel-wise cross-entropy at 256 × 256. The learning rate (1e-4) and epochs (budget 16, best epoch 12) were chosen on VAL. TEST was scored once.
+
+| Split | Mean IoU | Pet IoU | Background IoU | Border IoU | Pixel accuracy |
+|---|---:|---:|---:|---:|---:|
+| VAL | 0.811 | 0.893 | 0.944 | 0.597 | 93.7% |
+| TEST | 0.815 | 0.891 | 0.942 | 0.612 | 93.7% |
+
+Training 40.9 min on a Quadro P1000 (4 GB). Inference 34.7 ms per image on that GPU, 237 ms on the CPU.
+
+```bash
+python src/run_semantic_segmentation.py              # VAL stage, about 2 h 20 min on a Quadro P1000 (resumes if interrupted)
+python src/run_semantic_segmentation.py --final-test # TEST stage, once; already done, so the script refuses to repeat it
+python src/make_seg_figures.py                       # figures from the saved results
+python -m pytest tests/test_segmentation.py -q       # 10 tests
+```
+
+| File | Purpose |
+|---|---|
+| `src/seg_data.py` | 256 × 256 images and masks (cached in `data/seg_cache_256/`), augmentation |
+| `src/seg_model.py` | the U-Net |
+| `src/seg_metrics.py` | pixel confusion matrix, IoU, mean IoU, pixel accuracy, pet IoU per image |
+| `src/run_semantic_segmentation.py` | training loop, choice on VAL, TEST once |
+| `src/make_seg_figures.py` | architecture, curves, settings, confusion matrices, predictions |
+| `results/semantic_segmentation/` | Table 2.2 (`table_2_2_val_trials.csv`, `table_2_2_test.csv`), `decisions.json`, figures, TEST masks |
+| `report/milestone2_semantic_segmentation.md` | report section |
+
+The trained weights are in `data/seg_checkpoints/lr0.0001_ep16_best.pt` on the machine that ran the training. They are git-ignored (94 MB). For the Mask R-CNN comparison, `results/semantic_segmentation/test_predictions_256.npz` holds the predicted TEST masks in the order of `splits/test.csv`.
